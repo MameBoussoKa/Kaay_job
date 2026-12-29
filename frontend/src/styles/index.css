@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/lexend';
+
+/* Toutes les couleurs et la police du site se changent ici. */
+@theme {
+  --font-sans: 'Lexend Variable', system-ui, sans-serif;
+
+  --color-sun: #ffc93c;
+  --color-sun-soft: #fff3cf;
+  --color-brand: #0f5a41;
+  --color-brand-dark: #0a4230;
+  --color-clay: #d9623b;
+  --color-ink: #1c1b18;
+  --color-muted: #5c5a53;
+  --color-line: #dedbd2;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-semibold tracking-tight text-balance;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-brand;
+  }
+}
+
+/* Largeur et marges communes à toutes les sections. */
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
