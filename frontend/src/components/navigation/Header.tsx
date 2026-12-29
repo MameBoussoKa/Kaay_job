@@ -10,14 +10,27 @@ type HeaderProps = {
   action?: ReactNode
 }
 
+function linkColors(isActive: boolean, onDark: boolean) {
+  if (onDark)
+    return isActive ? 'bg-white/15 font-medium' : 'text-white/80 hover:text-white'
+  return isActive ? 'bg-sun-soft font-medium' : 'text-muted hover:text-ink'
+}
+
+/** En-tête blanc pour les clients, vert pour les espaces artisan et admin. */
 export function Header({ items, space, action }: HeaderProps) {
   return (
-    <header className="border-b border-line bg-white">
+    <header
+      className={
+        space
+          ? 'bg-brand text-white [&_:focus-visible]:outline-sun'
+          : 'border-b border-line bg-white'
+      }
+    >
       <div className="container-page flex h-16 items-center justify-between">
         <div className="flex items-center gap-3">
-          <Logo />
+          <Logo onDark={Boolean(space)} />
           {space && (
-            <span className="rounded-md bg-sun px-2 py-1 text-sm font-medium">
+            <span className="rounded-md bg-sun text-ink px-2 py-1 text-sm font-medium">
               {space}
             </span>
           )}
@@ -30,9 +43,10 @@ export function Header({ items, space, action }: HeaderProps) {
                 to={to}
                 end
                 className={({ isActive }) =>
-                  `flex min-h-11 items-center rounded-lg px-4 transition-colors ${
-                    isActive ? 'bg-sun-soft font-medium' : 'text-muted hover:text-ink'
-                  }`
+                  `flex min-h-11 items-center rounded-lg px-4 transition-colors ${linkColors(
+                    isActive,
+                    Boolean(space),
+                  )}`
                 }
               >
                 {label}

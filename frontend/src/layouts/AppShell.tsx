@@ -17,7 +17,7 @@ export function AppShell({ items, space, action, footer }: AppShellProps) {
   return (
     <div className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
       <Header items={items} space={space} action={action} />
-      <main className="flex-1">
+      <main className="flex flex-1 flex-col">
         <Outlet />
       </main>
       {footer}

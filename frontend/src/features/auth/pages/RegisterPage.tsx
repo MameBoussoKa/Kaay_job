@@ -35,7 +35,10 @@ export function RegisterPage() {
   })
 
   return (
-    <AuthPage title="Créer un compte">
+    <AuthPage
+      title="Créer un compte"
+      subtitle="Quelques informations suffisent pour commencer."
+    >
       <form onSubmit={handleSubmit} noValidate className="grid gap-5">
         <RolePicker value={role} onChange={setRole} />
         <TextField

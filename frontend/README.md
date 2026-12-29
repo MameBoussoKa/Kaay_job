@@ -37,7 +37,7 @@ La connexion est simulée dans `services/auth.ts`. Un compte créé disparaît a
 src/
   app/          adresses (paths.ts) et routes (routes.tsx)
   layouts/      structure des espaces client, artisan et admin
-  components/   éléments réutilisables : ui/ et navigation/
+  components/   éléments réutilisables : ui/, navigation/ et illustrations/
   features/     une fonctionnalité par dossier
     needs/      reconnaît le métier à partir du besoin écrit
     providers/  recherche, liste et profil des artisans

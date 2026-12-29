@@ -21,7 +21,7 @@ export function LoginPage() {
   })
 
   return (
-    <AuthPage title="Connexion">
+    <AuthPage title="Connexion" subtitle="Retrouvez vos réservations et vos demandes.">
       <form onSubmit={handleSubmit} noValidate className="grid gap-5">
         <PhoneField error={errors.phone} />
         <PasswordField

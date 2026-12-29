@@ -3,7 +3,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 import { NeedForm } from '@/features/needs/components/NeedForm'
 import { TradeGrid } from '@/features/needs/components/TradeGrid'
 import { HowItWorks } from '../components/HowItWorks'
-import { StreetIllustration } from '../components/StreetIllustration'
+import { StreetIllustration } from '@/components/illustrations/StreetIllustration'
 
 export function HomePage() {
   return (
