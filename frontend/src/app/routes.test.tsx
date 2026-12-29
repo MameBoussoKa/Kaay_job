@@ -12,8 +12,17 @@ function openPage(path: string) {
 
 beforeAll(() => {
   vi.stubGlobal('scrollTo', vi.fn())
+  // Écran de téléphone : la liste s'affiche sans la carte.
+  vi.stubGlobal('matchMedia', () => ({
+    matches: false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }))
 })
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  localStorage.clear()
+})
 
 describe('navigation', () => {
   it.each([
@@ -21,6 +30,8 @@ describe('navigation', () => {
     ['/recherche', 'Quel artisan cherchez-vous ?'],
     ['/recherche?metier=plombier', 'Plombiers près de chez vous'],
     ['/recherche?metier=inconnu', 'Quel artisan cherchez-vous ?'],
+    ['/artisans/1', 'Moussa Diop'],
+    ['/artisans/999', 'Artisan introuvable'],
     ['/reservations', 'Mes réservations'],
     ['/connexion', 'Connexion'],
     ['/inscription', 'Créer un compte'],
@@ -29,9 +40,9 @@ describe('navigation', () => {
     ['/admin', "Vue d'ensemble"],
     ['/admin/verifications', 'Profils à vérifier'],
     ['/nimporte-quoi', "Cette page n'existe pas"],
-  ])('%s affiche « %s »', (path, title) => {
+  ])('%s affiche « %s »', async (path, title) => {
     openPage(path)
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(title)
+    expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe(title)
   })
 
   it('mène du besoin écrit au bon métier', async () => {
@@ -50,5 +61,22 @@ describe('navigation', () => {
     openPage('/')
     await user.type(screen.getByLabelText('Votre besoin'), 'bonjour{Enter}')
     expect(screen.getByText(/Métier non reconnu/)).toBeTruthy()
+  })
+
+  it('classe les artisans selon le quartier et ouvre un profil', async () => {
+    const user = userEvent.setup()
+    openPage('/recherche?metier=plombier')
+    await user.selectOptions(await screen.findByLabelText('Où êtes-vous ?'), 'Pikine')
+    const cards = screen.getAllByRole('heading', { level: 2 })
+    expect(cards[0]?.textContent).toBe('Ousmane Ba')
+    await user.click(cards[0]!)
+    expect(await screen.findByRole('heading', { name: 'Avis des clients' })).toBeTruthy()
+  })
+
+  it('propose le quartier quand la position est indisponible', async () => {
+    const user = userEvent.setup()
+    openPage('/recherche?metier=plombier')
+    await user.click(await screen.findByRole('button', { name: 'Utiliser ma position' }))
+    expect(screen.getByText(/Choisissez votre quartier/)).toBeTruthy()
   })
 })

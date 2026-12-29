@@ -1,4 +1,5 @@
 import type { RouteObject } from 'react-router'
+import { ErrorPage } from '@/app/ErrorPage'
 import { paths } from '@/app/paths'
 import { AdminOverviewPage } from '@/features/admin/pages/AdminOverviewPage'
 import { AdminVerificationsPage } from '@/features/admin/pages/AdminVerificationsPage'
@@ -9,6 +10,8 @@ import { RegisterPage } from '@/features/auth/pages/RegisterPage'
 import { BookingsPage } from '@/features/bookings/pages/BookingsPage'
 import { HomePage } from '@/features/home/pages/HomePage'
 import { NotFoundPage } from '@/features/home/pages/NotFoundPage'
+import { providerLoader, searchLoader } from '@/features/providers/loaders'
+import { ProviderPage } from '@/features/providers/pages/ProviderPage'
 import { SearchPage } from '@/features/providers/pages/SearchPage'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { ArtisanLayout } from '@/layouts/ArtisanLayout'
@@ -17,9 +20,12 @@ import { ClientLayout } from '@/layouts/ClientLayout'
 export const routes: RouteObject[] = [
   {
     element: <ClientLayout />,
+    errorElement: <ErrorPage />,
+    hydrateFallbackElement: <p className="container-page py-12">Chargement…</p>,
     children: [
       { path: paths.home, element: <HomePage /> },
-      { path: paths.search, element: <SearchPage /> },
+      { path: paths.search, element: <SearchPage />, loader: searchLoader },
+      { path: paths.provider, element: <ProviderPage />, loader: providerLoader },
       { path: paths.bookings, element: <BookingsPage /> },
       { path: paths.login, element: <LoginPage /> },
       { path: paths.register, element: <RegisterPage /> },

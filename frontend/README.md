@@ -28,16 +28,21 @@ src/
   components/   éléments réutilisables : ui/ et navigation/
   features/     une fonctionnalité par dossier
     needs/      reconnaît le métier à partir du besoin écrit
-    home/  providers/  bookings/  auth/  artisan/  admin/
+    providers/  recherche, liste et profil des artisans
+    location/   quartier ou position du client, distances
+    map/        carte Leaflet et OpenStreetMap
+    reviews/    affichage des notes et des avis
+    home/  bookings/  auth/  artisan/  admin/
+  services/     accès aux données, simulées dans mocks/ en attendant l'API
+  hooks/        hooks partagés
   styles/       couleurs et police du site
 ```
-
-À venir : `services/` pour les appels API et `features/map/` à l'étape 2, `features/reviews/` à l'étape 4.
 
 ## Règles de code
 
 - Une page va dans `features/<nom>/pages`, ses composants dans `features/<nom>/components`.
 - Un composant utilisé par plusieurs fonctionnalités et sans lien avec le métier va dans `components/`.
+- Un écran lit ses données avec `services/`, jamais directement dans `mocks/`.
 - Les adresses viennent de `app/paths.ts`, les couleurs de `styles/index.css`.
 - Le code est en anglais, les textes et les commentaires en français.
 - `npm run check` doit passer avant chaque commit.
