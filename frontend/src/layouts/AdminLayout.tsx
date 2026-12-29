@@ -1,6 +1,7 @@
 import { BadgeCheck, LayoutDashboard } from 'lucide-react'
 import { paths } from '@/app/paths'
 import type { NavItem } from '@/components/navigation/types'
+import { LogoutButton } from '@/features/auth/components/LogoutButton'
 import { AppShell } from './AppShell'
 
 const items: NavItem[] = [
@@ -9,5 +10,5 @@ const items: NavItem[] = [
 ]
 
 export function AdminLayout() {
-  return <AppShell items={items} space="Admin" />
+  return <AppShell items={items} space="Admin" action={<LogoutButton compact />} />
 }

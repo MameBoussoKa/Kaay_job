@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { NavLink } from 'react-router'
 import { Logo } from './Logo'
 import type { NavItem } from './types'
@@ -6,9 +7,10 @@ type HeaderProps = {
   items: NavItem[]
   /** Nom de l'espace affiché à côté du logo, par exemple « Artisan ». */
   space?: string
+  action?: ReactNode
 }
 
-export function Header({ items, space }: HeaderProps) {
+export function Header({ items, space, action }: HeaderProps) {
   return (
     <header className="border-b border-line bg-white">
       <div className="container-page flex h-16 items-center justify-between">
@@ -20,22 +22,25 @@ export function Header({ items, space }: HeaderProps) {
             </span>
           )}
         </div>
-        <nav aria-label="Menu principal" className="hidden gap-1 md:flex">
-          {items.map(({ to, label }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end
-              className={({ isActive }) =>
-                `flex min-h-11 items-center rounded-lg px-4 transition-colors ${
-                  isActive ? 'bg-sun-soft font-medium' : 'text-muted hover:text-ink'
-                }`
-              }
-            >
-              {label}
-            </NavLink>
-          ))}
-        </nav>
+        <div className="flex items-center gap-2">
+          <nav aria-label="Menu principal" className="hidden gap-1 md:flex">
+            {items.map(({ to, label }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end
+                className={({ isActive }) =>
+                  `flex min-h-11 items-center rounded-lg px-4 transition-colors ${
+                    isActive ? 'bg-sun-soft font-medium' : 'text-muted hover:text-ink'
+                  }`
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
+          </nav>
+          {action}
+        </div>
       </div>
     </header>
   )

@@ -1,4 +1,4 @@
-import { paths } from '@/app/paths'
+import { artisanRegisterPath } from '@/app/paths'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { NeedForm } from '@/features/needs/components/NeedForm'
 import { TradeGrid } from '@/features/needs/components/TradeGrid'
@@ -38,7 +38,7 @@ export function HomePage() {
               Recevez les demandes des clients de votre quartier.
             </p>
           </div>
-          <ButtonLink to={paths.register} variant="secondary">
+          <ButtonLink to={artisanRegisterPath} variant="secondary">
             Créer mon profil
           </ButtonLink>
         </div>

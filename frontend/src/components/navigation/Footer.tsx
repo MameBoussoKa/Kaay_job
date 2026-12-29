@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { paths } from '@/app/paths'
+import { artisanRegisterPath, paths } from '@/app/paths'
 import { Logo } from './Logo'
 
 const groups = [
@@ -13,7 +13,7 @@ const groups = [
   {
     title: 'Artisans',
     links: [
-      { to: paths.register, label: 'Créer mon profil' },
+      { to: artisanRegisterPath, label: 'Créer mon profil' },
       { to: paths.artisan.requests, label: 'Voir mes demandes' },
     ],
   },

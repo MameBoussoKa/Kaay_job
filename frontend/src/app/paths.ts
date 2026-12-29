@@ -8,6 +8,7 @@ export const paths = {
   bookings: '/reservations',
   login: '/connexion',
   register: '/inscription',
+  account: '/compte',
   artisan: {
     requests: '/artisan',
     profile: '/artisan/profil',
@@ -25,3 +26,10 @@ export function searchPath(tradeId: string) {
 export function providerPath(providerId: string) {
   return generatePath(paths.provider, { providerId })
 }
+
+/** Page de connexion, avec la page où revenir ensuite. */
+export function loginPath(next: string) {
+  return `${paths.login}?suite=${encodeURIComponent(next)}`
+}
+
+export const artisanRegisterPath = `${paths.register}?role=artisan`

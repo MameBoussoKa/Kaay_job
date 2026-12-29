@@ -1,10 +1,13 @@
-import type { RouteObject } from 'react-router'
+import { Outlet, type RouteObject } from 'react-router'
 import { ErrorPage } from '@/app/ErrorPage'
 import { paths } from '@/app/paths'
+import { RootLayout } from '@/app/RootLayout'
 import { AdminOverviewPage } from '@/features/admin/pages/AdminOverviewPage'
 import { AdminVerificationsPage } from '@/features/admin/pages/AdminVerificationsPage'
 import { ArtisanProfilePage } from '@/features/artisan/pages/ArtisanProfilePage'
 import { ArtisanRequestsPage } from '@/features/artisan/pages/ArtisanRequestsPage'
+import { RequireRole } from '@/features/auth/components/RequireRole'
+import { AccountPage } from '@/features/auth/pages/AccountPage'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { RegisterPage } from '@/features/auth/pages/RegisterPage'
 import { BookingsPage } from '@/features/bookings/pages/BookingsPage'
@@ -19,32 +22,54 @@ import { ClientLayout } from '@/layouts/ClientLayout'
 
 export const routes: RouteObject[] = [
   {
-    element: <ClientLayout />,
+    element: <RootLayout />,
     errorElement: <ErrorPage />,
     hydrateFallbackElement: <p className="container-page py-12">Chargement…</p>,
     children: [
-      { path: paths.home, element: <HomePage /> },
-      { path: paths.search, element: <SearchPage />, loader: searchLoader },
-      { path: paths.provider, element: <ProviderPage />, loader: providerLoader },
-      { path: paths.bookings, element: <BookingsPage /> },
-      { path: paths.login, element: <LoginPage /> },
-      { path: paths.register, element: <RegisterPage /> },
-      { path: '*', element: <NotFoundPage /> },
-    ],
-  },
-  // Étape 3 : protéger ces deux espaces selon le rôle de l'utilisateur connecté.
-  {
-    element: <ArtisanLayout />,
-    children: [
-      { path: paths.artisan.requests, element: <ArtisanRequestsPage /> },
-      { path: paths.artisan.profile, element: <ArtisanProfilePage /> },
-    ],
-  },
-  {
-    element: <AdminLayout />,
-    children: [
-      { path: paths.admin.overview, element: <AdminOverviewPage /> },
-      { path: paths.admin.verifications, element: <AdminVerificationsPage /> },
+      {
+        element: <ClientLayout />,
+        children: [
+          { path: paths.home, element: <HomePage /> },
+          { path: paths.search, element: <SearchPage />, loader: searchLoader },
+          { path: paths.provider, element: <ProviderPage />, loader: providerLoader },
+          { path: paths.login, element: <LoginPage /> },
+          { path: paths.register, element: <RegisterPage /> },
+          {
+            element: (
+              <RequireRole only="client">
+                <Outlet />
+              </RequireRole>
+            ),
+            children: [
+              { path: paths.bookings, element: <BookingsPage /> },
+              { path: paths.account, element: <AccountPage /> },
+            ],
+          },
+          { path: '*', element: <NotFoundPage /> },
+        ],
+      },
+      {
+        element: (
+          <RequireRole only="artisan">
+            <ArtisanLayout />
+          </RequireRole>
+        ),
+        children: [
+          { path: paths.artisan.requests, element: <ArtisanRequestsPage /> },
+          { path: paths.artisan.profile, element: <ArtisanProfilePage /> },
+        ],
+      },
+      {
+        element: (
+          <RequireRole only="admin">
+            <AdminLayout />
+          </RequireRole>
+        ),
+        children: [
+          { path: paths.admin.overview, element: <AdminOverviewPage /> },
+          { path: paths.admin.verifications, element: <AdminVerificationsPage /> },
+        ],
+      },
     ],
   },
 ]

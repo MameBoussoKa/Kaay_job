@@ -1,6 +1,7 @@
 import { Inbox, UserRound } from 'lucide-react'
 import { paths } from '@/app/paths'
 import type { NavItem } from '@/components/navigation/types'
+import { LogoutButton } from '@/features/auth/components/LogoutButton'
 import { AppShell } from './AppShell'
 
 const items: NavItem[] = [
@@ -9,5 +10,5 @@ const items: NavItem[] = [
 ]
 
 export function ArtisanLayout() {
-  return <AppShell items={items} space="Artisan" />
+  return <AppShell items={items} space="Artisan" action={<LogoutButton compact />} />
 }
