@@ -1,30 +1,20 @@
-import { ArrowLeft, BriefcaseBusiness, Check, UserRoundX } from 'lucide-react'
+import { ArrowLeft, BriefcaseBusiness, Check } from 'lucide-react'
 import { Link, useLoaderData } from 'react-router'
-import { paths, searchPath } from '@/app/paths'
+import { newBookingPath, searchPath } from '@/app/paths'
 import { ButtonLink } from '@/components/ui/ButtonLink'
-import { PageMessage } from '@/components/ui/PageMessage'
 import { LazyProviderMap } from '@/features/map/components/LazyProviderMap'
 import { findTradeById } from '@/features/needs/data/trades'
 import { RatingSummary } from '@/features/reviews/components/RatingSummary'
 import { ReviewList } from '@/features/reviews/components/ReviewList'
 import { ProviderAvatar } from '../components/ProviderAvatar'
+import { ProviderNotFound } from '../components/ProviderNotFound'
 import { VerifiedBadge } from '../components/VerifiedBadge'
 import type { providerLoader } from '../loaders'
 
 export function ProviderPage() {
   const { provider } = useLoaderData<typeof providerLoader>()
 
-  if (!provider) {
-    return (
-      <PageMessage
-        icon={UserRoundX}
-        title="Artisan introuvable"
-        action={<ButtonLink to={paths.search}>Chercher un artisan</ButtonLink>}
-      >
-        <p>Ce profil n'existe pas ou n'est plus en ligne.</p>
-      </PageMessage>
-    )
-  }
+  if (!provider) return <ProviderNotFound />
 
   const trade = findTradeById(provider.tradeId)
 
@@ -75,7 +65,7 @@ export function ProviderPage() {
             <h2 className="text-2xl">Besoin de ses services ?</h2>
             <p className="mt-1 mb-5">Envoyez votre demande, l'artisan vous répond.</p>
             <ButtonLink
-              to={paths.bookings}
+              to={newBookingPath(provider.id)}
               variant="accent"
               className="w-full text-lg focus-visible:outline-white"
             >

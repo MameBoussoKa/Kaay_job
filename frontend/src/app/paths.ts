@@ -5,6 +5,7 @@ export const paths = {
   home: '/',
   search: '/recherche',
   provider: '/artisans/:providerId',
+  newBooking: '/artisans/:providerId/reserver',
   bookings: '/reservations',
   login: '/connexion',
   register: '/inscription',
@@ -21,6 +22,10 @@ export const paths = {
 
 export function searchPath(tradeId: string) {
   return `${paths.search}?metier=${encodeURIComponent(tradeId)}`
+}
+
+export function newBookingPath(providerId: string) {
+  return generatePath(paths.newBooking, { providerId })
 }
 
 export function providerPath(providerId: string) {

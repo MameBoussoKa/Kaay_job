@@ -51,7 +51,7 @@ export async function registerUser({ password, ...data }: Registration): Promise
   if (accounts.some(({ user }) => user.phone === data.phone)) {
     throw new Error('Ce numéro a déjà un compte. Connectez-vous.')
   }
-  const user: User = { ...data, id: `user-${accounts.length + 1}` }
+  const user: User = { ...data, id: `user-${data.phone}` }
   accounts.push({ user, password })
   return saveSession(user)
 }

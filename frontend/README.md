@@ -45,8 +45,10 @@ src/
     map/        carte Leaflet et OpenStreetMap
     reviews/    affichage des notes et des avis
     auth/       connexion, inscription et accès selon le rôle
-    home/  bookings/  artisan/  admin/
+    bookings/   demande et suivi des réservations
+    home/  artisan/  admin/
   services/     accès aux données, simulées dans mocks/ en attendant l'API
+  lib/          fonctions partagées, par exemple les dates
   hooks/        hooks partagés
   styles/       couleurs et police du site
 ```

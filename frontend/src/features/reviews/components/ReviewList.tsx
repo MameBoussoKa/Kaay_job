@@ -1,10 +1,6 @@
 import { Star } from 'lucide-react'
+import { formatLongDay } from '@/lib/dates'
 import type { Review } from '../types'
-
-const dateFormat = new Intl.DateTimeFormat('fr-FR', {
-  dateStyle: 'long',
-  timeZone: 'UTC',
-})
 
 export function ReviewList({ reviews }: { reviews: Review[] }) {
   if (reviews.length === 0) {
@@ -28,10 +24,10 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
               ))}
             </span>
             <time dateTime={date} className="text-sm text-muted">
-              {dateFormat.format(new Date(date))}
+              {formatLongDay(date)}
             </time>
           </div>
-          <p className="mt-1.5">{comment}</p>
+          {comment && <p className="mt-1.5">{comment}</p>}
         </li>
       ))}
     </ul>

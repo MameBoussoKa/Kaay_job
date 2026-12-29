@@ -10,6 +10,8 @@ import { RequireRole } from '@/features/auth/components/RequireRole'
 import { AccountPage } from '@/features/auth/pages/AccountPage'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { RegisterPage } from '@/features/auth/pages/RegisterPage'
+import { bookingsLoader } from '@/features/bookings/loaders'
+import { NewBookingPage } from '@/features/bookings/pages/NewBookingPage'
 import { BookingsPage } from '@/features/bookings/pages/BookingsPage'
 import { HomePage } from '@/features/home/pages/HomePage'
 import { NotFoundPage } from '@/features/home/pages/NotFoundPage'
@@ -41,7 +43,12 @@ export const routes: RouteObject[] = [
               </RequireRole>
             ),
             children: [
-              { path: paths.bookings, element: <BookingsPage /> },
+              { path: paths.bookings, element: <BookingsPage />, loader: bookingsLoader },
+              {
+                path: paths.newBooking,
+                element: <NewBookingPage />,
+                loader: providerLoader,
+              },
               { path: paths.account, element: <AccountPage /> },
             ],
           },

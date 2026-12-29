@@ -1,8 +1,9 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import type { Role } from '@/features/auth/types'
+import { isoDay } from '@/lib/dates'
 import { demoUsers } from '@/services/mocks/accounts'
 import { routes } from './routes'
 
@@ -154,5 +155,59 @@ describe('connexion et inscription', () => {
     await user.click(screen.getByRole('button', { name: 'Se déconnecter' }))
     expect(await pageTitle('De quoi avez-vous besoin ?')).toBeTruthy()
     expect(localStorage.getItem('kaayjob.session')).toBeNull()
+  })
+})
+
+describe('réservations et avis', () => {
+  it('envoie une demande, puis permet de l’annuler', async () => {
+    const user = userEvent.setup()
+    connectAs('client')
+    openPage('/artisans/2')
+    await user.click(await screen.findByRole('link', { name: 'Réserver' }))
+    await user.click(await screen.findByRole('button', { name: 'Envoyer ma demande' }))
+    expect(screen.getByText('Choisissez une date.')).toBeTruthy()
+
+    await user.selectOptions(
+      screen.getByLabelText('De quoi avez-vous besoin ?'),
+      'Réparer une fuite',
+    )
+    fireEvent.change(screen.getByLabelText('Quel jour ?'), {
+      target: { value: isoDay(-1) },
+    })
+    await user.click(screen.getByLabelText('Matin'))
+    await user.type(screen.getByLabelText('Où ?'), 'Liberté 6')
+    await user.click(screen.getByRole('button', { name: 'Envoyer ma demande' }))
+    expect(screen.getByText(/une date à venir/)).toBeTruthy()
+
+    fireEvent.change(screen.getByLabelText('Quel jour ?'), {
+      target: { value: isoDay(1) },
+    })
+    await user.click(screen.getByRole('button', { name: 'Envoyer ma demande' }))
+    expect(await screen.findByText('Demande envoyée à Ibrahima Fall.')).toBeTruthy()
+
+    const card = within(screen.getByText('En attente de réponse').closest('article')!)
+    await user.click(card.getByRole('button', { name: 'Annuler' }))
+    await user.click(card.getByRole('button', { name: 'Oui, annuler' }))
+    expect(await screen.findByText('Annulée')).toBeTruthy()
+  })
+
+  it('publie un avis sur le profil de l’artisan', async () => {
+    const user = userEvent.setup()
+    connectAs('client')
+    openPage('/reservations')
+    const buttons = await screen.findAllByRole('button', { name: 'Donner mon avis' })
+    expect(buttons).toHaveLength(1)
+    await user.click(buttons[0]!)
+    await user.click(screen.getByRole('button', { name: 'Publier mon avis' }))
+    expect(screen.getByText('Choisissez une note.')).toBeTruthy()
+
+    await user.click(screen.getByLabelText(/^4 sur 5/))
+    await user.type(screen.getByLabelText(/Votre commentaire/), 'Fuite réparée vite.')
+    await user.click(screen.getByRole('button', { name: 'Publier mon avis' }))
+    expect(await screen.findByText(/Vous avez donné 4 sur 5/)).toBeTruthy()
+
+    await user.click(screen.getByRole('link', { name: 'Moussa Diop' }))
+    expect(await screen.findByText('Fuite réparée vite.')).toBeTruthy()
+    expect(screen.getByText('(5 avis)')).toBeTruthy()
   })
 })

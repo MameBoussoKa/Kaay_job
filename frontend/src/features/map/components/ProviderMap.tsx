@@ -30,7 +30,12 @@ function FitToPoints({ points }: { points: Coordinates[] }) {
       const [lat = 0, lng = 0] = point.split(',').map(Number)
       return [lat, lng] as [number, number]
     })
-    map.fitBounds(latLngBounds(positions), { padding: [48, 48], maxZoom: 14 })
+    // Sans animation : Leaflet échoue si la page change pendant le mouvement.
+    map.fitBounds(latLngBounds(positions), {
+      padding: [48, 48],
+      maxZoom: 14,
+      animate: false,
+    })
   }, [map, key])
 
   return null

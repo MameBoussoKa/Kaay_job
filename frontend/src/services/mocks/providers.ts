@@ -1,5 +1,6 @@
 import { findDistrictById } from '@/features/location/data/districts'
 import type { Provider } from '@/features/providers/types'
+import { averageRating } from '@/features/reviews/lib/averageRating'
 import type { Review } from '@/features/reviews/types'
 
 /**
@@ -131,11 +132,6 @@ function pickReviews(providerIndex: number, count: number): Review[] {
   }).sort((a, b) => b.date.localeCompare(a.date))
 }
 
-function average(reviews: Review[]) {
-  if (reviews.length === 0) return null
-  return reviews.reduce((sum, { rating }) => sum + rating, 0) / reviews.length
-}
-
 export const mockProviders: Provider[] = rows.map(
   ([name, tradeId, districtId, latOffset, lngOffset, verified, years, count], index) => {
     const district = findDistrictById(districtId)!
@@ -150,7 +146,7 @@ export const mockProviders: Provider[] = rows.map(
       verified,
       yearsOfExperience: years,
       ...tradeMocks[tradeId]!,
-      rating: average(reviews),
+      rating: averageRating(reviews),
       reviews,
     }
   },
